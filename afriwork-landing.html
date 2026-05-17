@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfriWork — Africa's Premium Freelance Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C8962A;
+    --gold-light: #F5D98A;
+    --gold-dark: #7A5A14;
+    --cream: #FDF6E3;
+    --cream-dark: #F0E6C8;
+    --ink: #1A1208;
+    --ink-mid: #3D2F14;
+    --ink-light: #6B5533;
+    --earth: #8B4513;
+    --forest: #2D5016;
+    --sky: #0D4F6E;
+    --white: #FFFDF7;
+    --surface: #FBF3DC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(253, 246, 227, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 150, 42, 0.18);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--ink-mid);
+  }
+
+  .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--gold-light) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-cta:hover { background: var(--gold); color: var(--ink) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,42,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(200,150,42,0.12);
+    border: 1px solid rgba(200,150,42,0.35);
+    color: var(--gold-dark);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--ink-light);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--gold-light);
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,150,42,0.3); }
+
+  .btn-ghost {
+    color: var(--ink-mid);
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(200,150,42,0.2);
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile-card {
+    background: var(--white);
+    border: 1px solid rgba(200,150,42,0.25);
+    border-radius: 20px;
+    padding: 1.5rem;
+    width: 220px;
+    position: absolute;
+    box-shadow: 0 4px 24px rgba(26,18,8,0.08);
+    animation: floatCard 4s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .pc-1 { top: 30px; left: 0; animation-delay: 0s; }
+  .pc-2 { bottom: 30px; right: 0; animation-delay: 1.5s; }
+  .pc-3 { top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 0.8s; width: 240px; }
+
+  .pc-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .av-green { background: #C8E6C9; color: #1B5E20; }
+  .av-blue { background: #BBDEFB; color: #0D47A1; }
+  .av-amber { background: #FFE0B2; color: #BF360C; }
+
+  .pc-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .pc-role {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .pc-rate {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .pc-stars {
+    font-size: 0.7rem;
+    color: var(--gold);
+    margin-top: 0.3rem;
+  }
+
+  .pc-tag {
+    display: inline-block;
+    background: rgba(200,150,42,0.1);
+    color: var(--gold-dark);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--ink);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .marquee-dot { color: var(--gold); opacity: 1; font-size: 0.6rem; }
+
+  /* HOW IT WORKS */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--ink-light);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 3.5rem;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .step-card {
+    padding: 2rem;
+    border: 1px solid rgba(200,150,42,0.2);
+    border-radius: 20px;
+    background: var(--white);
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .step-card:hover { transform: translateY(-4px); border-color: rgba(200,150,42,0.45); box-shadow: 0 12px 40px rgba(200,150,42,0.12); }
+
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(200,150,42,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* CATEGORIES */
+  .cat-section { background: var(--surface); }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border: 1px solid rgba(200,150,42,0.18);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .cat-card:hover { border-color: var(--gold); background: rgba(200,150,42,0.04); transform: translateY(-3px); }
+
+  .cat-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+  .cat-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .cat-count {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+  }
+
+  /* EARNINGS */
+  .earnings-section {
+    background: var(--ink);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .earnings-section h2 { color: var(--white); }
+  .earnings-section .section-label { color: var(--gold-light); }
+
+  .earnings-section .section-sub {
+    color: rgba(245,217,138,0.7);
+  }
+
+  .earnings-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .earnings-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(253,246,227,0.85);
+  }
+
+  .ei-check {
+    width: 22px; height: 22px;
+    background: rgba(200,150,42,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .earnings-visual {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,150,42,0.2);
+    border-radius: 24px;
+    padding: 2rem;
+  }
+
+  .earnings-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .earn-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245,217,138,0.6);
+  }
+
+  .earn-big {
+    font-family: 'Fraunces', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin: 0.3rem 0;
+  }
+
+  .earn-change {
+    background: rgba(45,80,22,0.4);
+    color: #8BC34A;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2rem;
+  }
+
+  .earn-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100px;
+    margin-top: 1.5rem;
+  }
+
+  .earn-bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    background: rgba(200,150,42,0.3);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .earn-bar.active { background: var(--gold); }
+  .earn-bar:hover { background: rgba(200,150,42,0.6); }
+
+  .earn-months {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+
+  .earn-month {
+    font-size: 0.65rem;
+    color: rgba(245,217,138,0.4);
+    text-align: center;
+    flex: 1;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: var(--white);
+    border: 1px solid rgba(200,150,42,0.18);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .testi-card:hover { transform: translateY(-3px); border-color: rgba(200,150,42,0.4); }
+
+  .testi-quote {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .testi-av {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .testi-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .testi-loc {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+  }
+
+  .testi-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 1rem; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 8rem 4rem;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,150,42,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 { margin-bottom: 1rem; }
+
+  .cta-section .section-sub {
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid rgba(26,18,8,0.25);
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(253,246,227,0.6);
+    padding: 3rem 4rem 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 240px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-col ul li a {
+    font-size: 0.85rem;
+    color: rgba(253,246,227,0.5);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    background: var(--ink);
+    padding: 1rem 4rem;
+    border-top: 1px solid rgba(200,150,42,0.12);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: rgba(253,246,227,0.3);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2rem; }
+    .hero-visual { height: 300px; }
+    .pc-3 { width: 200px; }
+    section { padding: 4rem 1.5rem; }
+    .steps-grid, .categories-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .earnings-section { grid-template-columns: 1fr; gap: 2rem; }
+    footer { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 1.5rem 2rem; }
+    .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Afri<span>Work</span></div>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#categories">Browse</a></li>
+    <li><a href="#earn">For Freelancers</a></li>
+    <li><a href="#clients">For Clients</a></li>
+  </ul>
+  <a href="#start" class="nav-cta">Get Started Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Africa's Fastest-Growing Talent Platform
+    </div>
+    <h1>
+      Hire <em>elite</em><br>African talent.<br>Work with the world.
+    </h1>
+    <p class="hero-sub">
+      Connect with 50,000+ verified African professionals in design, tech, marketing, writing, and more. Trusted by 8,000+ global clients.
+    </p>
+    <div class="hero-actions">
+      <a href="#start" class="btn-primary">Find Talent Now →</a>
+      <a href="#earn" class="btn-ghost">Start Freelancing ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">50K+</span>
+        <div class="stat-label">Vetted Freelancers</div>
+      </div>
+      <div>
+        <span class="stat-num">$2.1M</span>
+        <div class="stat-label">Paid to Talent</div>
+      </div>
+      <div>
+        <span class="stat-num">98%</span>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="profile-card pc-1">
+      <div class="pc-avatar av-green">AK</div>
+      <div class="pc-name">Amara Kofi</div>
+      <div class="pc-role">UI/UX Designer · Accra</div>
+      <div class="pc-rate">$65 / hr</div>
+      <div class="pc-stars">★★★★★ (142)</div>
+      <span class="pc-tag">Top Rated</span>
+    </div>
+
+    <div class="profile-card pc-3">
+      <div class="pc-avatar av-amber">ZN</div>
+      <div class="pc-name">Zara Ndiaye</div>
+      <div class="pc-role">Full-Stack Dev · Dakar</div>
+      <div class="pc-rate">$80 / hr</div>
+      <div class="pc-stars">★★★★★ (218)</div>
+      <span class="pc-tag">Pro Verified</span>
+    </div>
+
+    <div class="profile-card pc-2">
+      <div class="pc-avatar av-blue">OM</div>
+      <div class="pc-name">Oluwaseun M.</div>
+      <div class="pc-role">Brand Strategist · Lagos</div>
+      <div class="pc-rate">$55 / hr</div>
+      <div class="pc-stars">★★★★★ (89)</div>
+      <span class="pc-tag">Rising Star</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">UI/UX Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Web Development</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Mobile Apps</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Copywriting</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Video Editing</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Data Analysis</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">SEO & Marketing</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">3D Animation</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">AI Consulting</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">UI/UX Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Web Development</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Mobile Apps</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Copywriting</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Video Editing</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Data Analysis</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">SEO & Marketing</span><span class="marquee-dot">●</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Simple Process</div>
+  <h2>Hire in 3 easy steps</h2>
+  <p class="section-sub">From posting your project to receiving world-class work — all in one streamlined platform.</p>
+
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Post Your Project</div>
+      <p class="step-desc">Describe what you need, set your budget, and go live in minutes. Our AI helps you write the perfect brief.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">🤝</div>
+      <div class="step-title">Match with Talent</div>
+      <p class="step-desc">Get proposals from vetted freelancers within hours. Review portfolios, ratings, and shortlist your favourites.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">🚀</div>
+      <div class="step-title">Pay Securely & Ship</div>
+      <p class="step-desc">Funds held in escrow until you approve work. Pay via M-Pesa, card, or bank transfer. Simple.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cat-section" id="categories">
+  <div class="section-label">Browse by Category</div>
+  <h2>Every skill you need,<br>right here</h2>
+  <p class="section-sub">Thousands of professionals across every creative and technical discipline.</p>
+
+  <div class="categories-grid">
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">🎨</div>
+      <div class="cat-title">Design & Creative</div>
+      <div class="cat-count">12,400 freelancers</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">💻</div>
+      <div class="cat-title">Web & App Dev</div>
+      <div class="cat-count">9,800 freelancers</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">✍️</div>
+      <div class="cat-title">Writing & Content</div>
+      <div class="cat-count">7,300 freelancers</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">📱</div>
+      <div class="cat-title">Social Media</div>
+      <div class="cat-count">5,600 freelancers</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">🎬</div>
+      <div class="cat-title">Video & Animation</div>
+      <div class="cat-count">4,200 freelancers</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">📊</div>
+      <div class="cat-title">Data & Analytics</div>
+      <div class="cat-count">3,900 freelancers</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">🔊</div>
+      <div class="cat-title">Voice & Audio</div>
+      <div class="cat-count">2,800 freelancers</div>
+    </a>
+    <a href="#" class="cat-card reveal">
+      <div class="cat-icon">🤖</div>
+      <div class="cat-title">AI & Automation</div>
+      <div class="cat-count">2,100 freelancers</div>
+    </a>
+  </div>
+</section>
+
+<!-- EARNINGS SECTION -->
+<section class="earnings-section" id="earn">
+  <div>
+    <div class="section-label">For Freelancers</div>
+    <h2>Your skills are<br>worth more here</h2>
+    <p class="section-sub">Top African freelancers are earning $3,000–$12,000/month serving global clients — all without leaving home.</p>
+    <ul class="earnings-list">
+      <li class="earnings-item"><div class="ei-check">✓</div> Get paid in USD, GBP, or local currency</li>
+      <li class="earnings-item"><div class="ei-check">✓</div> Instant M-Pesa and bank withdrawals</li>
+      <li class="earnings-item"><div class="ei-check">✓</div> Build a verified portfolio clients trust</li>
+      <li class="earnings-item"><div class="ei-check">✓</div> Zero fees for your first 3 projects</li>
+      <li class="earnings-item"><div class="ei-check">✓</div> 24/7 dispute resolution support</li>
+    </ul>
+  </div>
+
+  <div class="earnings-visual">
+    <div class="earnings-top">
+      <div>
+        <div class="earn-label">Total Earned This Year</div>
+        <div class="earn-big">$8,420</div>
+        <span class="earn-change">↑ 34% from last year</span>
+      </div>
+    </div>
+    <div class="earn-bars" id="bars">
+      <div class="earn-bar" style="height:40%"></div>
+      <div class="earn-bar" style="height:55%"></div>
+      <div class="earn-bar" style="height:45%"></div>
+      <div class="earn-bar" style="height:70%"></div>
+      <div class="earn-bar" style="height:60%"></div>
+      <div class="earn-bar" style="height:80%"></div>
+      <div class="earn-bar active" style="height:95%"></div>
+      <div class="earn-bar" style="height:75%"></div>
+      <div class="earn-bar" style="height:85%"></div>
+      <div class="earn-bar" style="height:65%"></div>
+      <div class="earn-bar" style="height:72%"></div>
+      <div class="earn-bar" style="height:88%"></div>
+    </div>
+    <div class="earn-months">
+      <span class="earn-month">J</span><span class="earn-month">F</span><span class="earn-month">M</span>
+      <span class="earn-month">A</span><span class="earn-month">M</span><span class="earn-month">J</span>
+      <span class="earn-month">J</span><span class="earn-month">A</span><span class="earn-month">S</span>
+      <span class="earn-month">O</span><span class="earn-month">N</span><span class="earn-month">D</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Real Stories</div>
+  <h2>Loved by freelancers<br>& clients worldwide</h2>
+  <p class="section-sub" style="margin-bottom: 3rem;">Join thousands already building careers and growing businesses on AfriWork.</p>
+
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"I went from earning Ksh 40k a month to over $4,000 in six months. AfriWork changed my life — my clients are from the US, UK and Germany now."</p>
+      <div class="testi-author">
+        <div class="testi-av av-green">JW</div>
+        <div>
+          <div class="testi-name">James Waweru</div>
+          <div class="testi-loc">UX Designer · Nairobi, Kenya</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"We hired a developer from AfriWork for our startup's app. The quality was outstanding and the turnaround was faster than agencies we'd tried in Europe."</p>
+      <div class="testi-author">
+        <div class="testi-av av-blue">SR</div>
+        <div>
+          <div class="testi-name">Sarah Reid</div>
+          <div class="testi-loc">Founder · London, UK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Three years ago I was unemployed. Today I run a full content agency with 5 sub-contractors, all sourced from AfriWork. The platform is a game-changer."</p>
+      <div class="testi-author">
+        <div class="testi-av av-amber">FA</div>
+        <div>
+          <div class="testi-name">Fatou Aidara</div>
+          <div class="testi-loc">Content Strategist · Dakar, Senegal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="start">
+  <div class="section-label">Ready to Start?</div>
+  <h2>Africa's talent is<br>open for business</h2>
+  <p class="section-sub">Whether you're hiring or selling your skills — it's free to join. No credit card needed.</p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-primary">Post a Job Free →</a>
+    <a href="#" class="btn-outline">Create Freelancer Profile</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Afri<span>Work</span></div>
+    <p class="footer-desc">Africa's premier freelance marketplace connecting world-class local talent with global opportunity.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Platform</h4>
+    <ul>
+      <li><a href="#">How It Works</a></li>
+      <li><a href="#">Browse Talent</a></li>
+      <li><a href="#">Post a Project</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Enterprise</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Freelancers</h4>
+    <ul>
+      <li><a href="#">Create Profile</a></li>
+      <li><a href="#">Find Work</a></li>
+      <li><a href="#">Payments</a></li>
+      <li><a href="#">Resources</a></li>
+      <li><a href="#">Community</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Press</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 AfriWork Technologies Ltd. Nairobi, Kenya.</span>
+  <span>Privacy Policy · Terms of Service · Cookie Settings</span>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const bars = document.querySelectorAll('.earn-bar');
+  bars.forEach(bar => {
+    bar.addEventListener('mouseenter', () => {
+      bars.forEach(b => b.classList.remove('active'));
+      bar.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
