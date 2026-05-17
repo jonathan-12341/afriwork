@@ -1,0 +1,21 @@
+{
+  "name": "afriwork",
+  "version": "1.0.0",
+  "description": "Africa's Premium Freelance Marketplace",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static HTML project - no build required'",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "afriwork",
+    "freelance",
+    "marketplace"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.3.1"
+  }
+}
